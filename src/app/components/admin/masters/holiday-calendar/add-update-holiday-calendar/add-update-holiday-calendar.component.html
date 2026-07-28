@@ -1,0 +1,113 @@
+<div class="container d-flex justify-content-center">
+    <div class="row d-flex justify-content-center mt-5">
+        <div class="col-12 col-md-11 fw-bold py-2">{{isEdit?'Edit':'Add'}}<span class="ps-3">Holiday Calendar</span>
+        </div>
+        <div class="col-12 col-md-12 row">
+            <div class="col-12 col-md-10 ">
+                <div class="card p-3 ">
+                    <!-- {{form.value|json}} -->
+                    <form [formGroup]="form">
+                        <div class="row">
+                            <div class="col-12 col-md-12">
+                                <div class="form-group">
+                                    <label for="">Company Name<span class="text-danger">*</span></label>
+                                    <select name=" company_name" class="form-select" formControlName="company_id">
+                                        <option value="" disabled>Select Company</option>
+                                        <option *ngFor="let item of allActiveCompanylist" [value]="item.company_id">
+                                            {{ item.company_name}}
+                                        </option>
+                                    </select>
+                                    <div class="error-message text-danger">
+                                        <small
+                                            *ngIf="controls['company_id'].invalid && controls['company_id'].touched">Company
+                                            name required </small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12">
+                                <div class="form-group">
+                                    <label for="">Calendar Name<span class="text-danger ">*</span></label>
+                                    <input type="text" name="calendar_name" autocomplete="off" class="form-control"
+                                        placeholder="Calendar Name" formControlName="calendar_name" id="">
+                                    <div class="error-message text-danger">
+                                        <small
+                                            *ngIf="controls['calendar_name'].invalid && controls['calendar_name'].touched">
+                                            Calendar name is required</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12">
+                                <div class="form-group">
+                                    <label for="">Description</label>
+                                    <textarea id="" name="description" class="form-control" autocomplete="off"
+                                        formControlName="description" rows="3" cols="39"></textarea>
+                                    <div class="error-message text-danger">
+                                        <small
+                                            *ngIf="controls['description'].invalid && controls['description'].touched">
+                                            Description is required</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row d-flex justify-content-end my-3">
+                            <div class="col-2 col-md-2"><button class="px-4" (click)="addHolidayDetail()">Add</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-md-12" formArrayName="holidayCalendarDetails"
+                                *ngFor="let item of getHolidayDetialsArray.controls; let i =index">
+                                <div class="row" [formGroupName]="i">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="">Holiday Name<span class="text-danger ">*</span></label>
+                                            <input type="text" name="holiday_name" class="form-control"
+                                                autocomplete="off" placeholder="Holiday Name"
+                                                formControlName="holiday_name" id="">
+                                            <div class="error-message text-danger">
+                                                <small
+                                                    *ngIf="item.get('holiday_name')?.invalid && item.get('holiday_name')?.touched">
+                                                    Holiday name is required</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="">Holiday Date<span class="text-danger ">*</span></label>
+                                            <input type="date" name="holiday_date" class="form-control"
+                                                autocomplete="off" placeholder="Holiday Date"
+                                                formControlName="holiday_date" id="">
+                                            <div class="error-message text-danger">
+                                                <small
+                                                    *ngIf="item.get('holiday_date')?.invalid && item.get('holiday_date')?.touched">
+                                                    Holiday date is required</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="">Description</label>
+                                            <textarea name="description" class="form-control"
+                                                formControlName="description" id="description"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 mt-4">
+                                        <div class="form-group">
+                                            <button class="btn btn-danger btn-sm"
+                                                (click)="deleteHolidayCalendarDetails(i)">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3 d-flex justify-content-end">
+                            <div class="col-auto ">
+                                <button class="btn btn-secondary mx-1" routerLink="/holiday-calendar">Cancel</button>
+                                <button class="btn btn-primary mx-1" (click)="onSubmit()">Submit</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

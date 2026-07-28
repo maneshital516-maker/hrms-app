@@ -1,0 +1,94 @@
+.veiw-company {
+    background-color: #F3F6FF;
+    align-items: center;
+}
+
+.veiw-department {
+    background-color: #F3F6FF;
+    align-items: center;
+}
+
+.card {
+    overflow-x: auto;
+}
+
+.sidebar {
+    background-color: #FEFEFF;
+}
+
+/*button dashboard */
+.dash-board {
+    background-color: #1086D2;
+    color: white;
+    padding: 5px 30px 5px 30px;
+    border: solid 2px;
+    border-radius: 10px;
+}
+
+.background-image {
+    background-image: url('./assets/images/loginbackground.png');
+    height: 100vh;
+    background-size: cover;
+}
+
+.login-title {
+    color: white;
+    font-size: 35px;
+    font-weight: 400;
+    line-height: 2%;
+}
+
+.login-sub-title {
+    color: white;
+    font-size: 50px;
+    font-weight: 450;
+}
+
+.login-text {
+    color: white;
+    font-size: 20px;
+    font-weight: 350;
+}
+
+.login-form-title {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.login-form-sub-title {
+    font-size: 18px;
+    color: #58607D;
+}
+
+.btn-sign-in {
+    background-color: #1184D1;
+    color: white;
+    padding: 9px 220px 9px 200px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+}
+
+.btn-logout {
+    background-color: #F2F3F6;
+    border: none;
+    padding: 8px 120px 10px 8px;
+    font-size: 20px;
+    border-radius: 10px;
+}
+
+.btn-payslips {
+    background-color: #58607D;
+    color: white;
+    border: none;
+    padding: 6px 60px 6px 60px;
+    border-radius: 10px;
+}
+
+.btn-leave-request {
+    background-color: #58607D;
+    color: white;
+    border: none;
+    padding: 6px 50px 6px 50px;
+    border-radius: 10px;
+}

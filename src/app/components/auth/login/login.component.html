@@ -1,0 +1,50 @@
+<div class="container-fluid">
+    <div class="row col-12 col-md-12">
+        <div class="col-6 col-md-5 background-image">
+            <div class="row container-fluid ps-5 pt-3">
+                <div class="row d-flex pt-5">
+                    <div class="col-12 col-md-12 "><img src="../../../../assets/images/empflowhrlogo.png"
+                            alt="logo here" class="pb-2" height="60" width="50"> <span
+                            class="col-10 col-md-12 login-title ps-3">empflowhr</span></div>
+                </div>
+                <span class="login-sub-title pt-3"><span>Simplify Workforce</span><br><span>Management</span></span>
+                <span class=" row login-text pt-3"><span>Manage employees ,attendance & </span> <span>payroll in one
+                        place</span></span>
+                <span class=" pt-4 login-text"><img src="../../../../assets/images/remark.png" height="25" width="25"
+                        class="mb-1"><span class="ps-2">Employees
+                        Management</span></span>
+                <span class=" pt-4 login-text"><img src="../../../../assets/images/remark.png" height="25" width="25"
+                        class="mb-1"><span class="ps-2">Attendance Tracking </span></span>
+                <span class=" pt-4 login-text"><img src="../../../../assets/images/remark.png" height="25" width="25"
+                        class="mb-1"><span class="ps-2">Payroll Automation</span>
+                </span>
+            </div>
+        </div>
+        <div class="col-6 col-md-7  pt-5 ps-5">
+            <div class=" row d-flex justify-content-center pt-5 ps-5">
+                <div class="row container-fluid col-12 col-md-12 ps-5">
+                    <span class="pt-5 ps-2 login-form-title"> Welcome Back</span>
+                    <span class="login-form-sub-title pt-3">Please sign in to continue</span>
+                    <form [formGroup]="form">
+                        <div class="col-12 col-md-8 pt-3">
+                            <div class="form-group">
+                                <label class="login-form-sub-title mb-2" for="">Email Address</label>
+                                <input type="text" class="form-control" name="email_id" autocomplete="off"
+                                    placeholder="Enter your email" formControlName="email_id" id="">
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-8 pt-3">
+                            <div class="form-group">
+                                <label class="login-form-sub-title mb-2" for="">Password</label>
+                                <input type="text" class="form-control" name="password" autocomplete="off"
+                                    placeholder=". . . . ." formControlName="password" id="">
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-8 pt-4 d-flex justify-content-center"><button (click)="onLogin()"
+                                class="  btn-sign-in">Sign in</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

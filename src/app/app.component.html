@@ -1,0 +1,10 @@
+<div class="container-fluid">
+  <div class="row p-0">
+    <div class="col-md-12 col-6" *ngIf="isLogin">
+      <app-admin-sidebar></app-admin-sidebar>
+    </div>
+    <div class="col-md-12 col-6 p-0" *ngIf="!isLogin">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,82 @@
+<div class="container">
+    <div class="">
+        <div class="col-12 col-md-12 row d-flex justify-content-center mt-5">
+            <div class="col-12 col-md-6">
+                <div class="col-12 col-md-12 fw-bold px-5 py-2">{{isEdit?'Edit':'Add'}} User</div>
+                <div class="card p-3 ">
+                    <form [formGroup]="form" autocomplete="off">
+                        <div class="row">
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label for="">User Name<span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" name="user_name" autocomplete="off"
+                                        formControlName="user_name" id="user_name" placeholder="User Name">
+                                    <div class="error-message text-danger">
+                                        <small *ngIf="controls['user_name'].invalid && controls['user_name'].touched">
+                                            User name is required</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label for="">Role Name<span class="text-danger">*</span></label>
+                                    <select name="Role" class="form-select" formControlName="role_id">
+                                        <option value="" disabled>Select Role </option>
+                                        <option *ngFor="let item of allActiveRoleList" [value]="item.role_id">
+                                            {{ item.role_name }}
+                                        </option>
+                                    </select>
+                                    <div class="error-message text-danger">
+                                        <small *ngIf="controls['role_id'].invalid && controls['role_id'].touched">
+                                            Role name is required</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label for="">Email Id<span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control" name="email_id" autocomplete="off" placeholder="name@example.com"
+                                        formControlName="email_id" id="">
+                                    <div class="error-message text-danger">
+                                        <small *ngIf="controls['email_id'].invalid&&controls['email_id'].touched">Email
+                                            id is required</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label for="">Mobile Number<span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" name="mobile_number" placeholder="+1 (123) 456-7890"
+                                        formControlName="mobile_number" autocomplete="off" id="">
+                                    <div class="error-message text-danger">
+                                        <small
+                                            *ngIf="controls['mobile_number'].invalid&&controls['mobile_number'].touched">Mobile
+                                            number is required</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label for="">Password<span class="text-danger">*</span></label>
+                                    <input type="password" class="form-control" name="password" autocomplete="new-password" 
+                                        formControlName="password" id="">
+                                    <div class="error-message text-danger">
+                                        <small
+                                            *ngIf="controls['password'].invalid&&controls['password'].touched">Password
+                                            is required</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3 d-flex justify-content-end">
+                            <div class="col-auto ">
+                                <button class="btn btn-secondary mx-1" routerLink="/user">Cancel</button>
+                                <button class="btn btn-primary mx-1" (click)="onSubmit()">Submit</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

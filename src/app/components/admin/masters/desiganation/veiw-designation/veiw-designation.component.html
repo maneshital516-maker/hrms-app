@@ -1,0 +1,22 @@
+<div class="container  d-flex justify-content-center mt-5">
+    <div class="veiw-company p-5 card col-12 col-md-10 ">
+        <div class="row">
+            <div class="col-12 col-md-6">
+                <h4>Designation Details</h4>
+            </div>
+            <div class="col-12 col-md-6 text-end">
+                <div class=""> <button class="btn btn-secondary mx-1" routerLink="/designation">Cancel</button></div>
+            </div>
+            <div class="pt-3">
+                <div *ngIf="veiwSpecificDesignation">
+                    <div class="row col-12 col-md-12 mt-4">
+                        <div class="col-12 col-md-3 ">Designation</div>
+                        <div class="col-12 col-md-3"><b>{{veiwSpecificDesignation.designation_type}}</b></div>
+                        <div class="col-12 col-md-3">Company Name</div>
+                        <div class="col-12 col-md-3"><b>{{veiwSpecificDesignation.company_name}}</b></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>

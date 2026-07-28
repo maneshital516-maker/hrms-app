@@ -1,0 +1,20 @@
+<div class="container  d-flex justify-content-center  mt-5">
+    <div class="veiw-department  p-5 card col-12 col-md-6 ">
+        <div class="row">
+            <div class="col-12 col-md-6">
+                <h4>Department Details</h4>
+            </div>
+            <div class="col-12 col-md-6 text-end">
+                <button class="btn btn-secondary mx-1" routerLink="/department">Cancel</button>
+            </div>
+            <div class="pt-3">
+                <div *ngIf="veiwSpecificDepartment">
+                    <div class=" row col-12 col-md-12 mt-4 text-center">
+                        <div class="col-6 col-md-4 ">Department Name</div>
+                        <div class="col-6 col-md-4"><b>{{veiwSpecificDepartment.department_name}}</b></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>

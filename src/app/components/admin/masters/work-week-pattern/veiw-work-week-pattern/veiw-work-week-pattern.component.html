@@ -1,0 +1,29 @@
+<div class="container  d-flex justify-content-center mt-5">
+    <div class="veiw-company p-5 card col-12 col-md-10 ">
+        <div class="row">
+            <div class="col-12 col-md-6">
+                <h4>Work Week Pattern Details</h4>
+            </div>
+            <div class="col-12 col-md-6 text-end">
+                <div class=""> <button class="btn btn-secondary mx-1" routerLink="/work-week-pattern">Cancel</button>
+                </div>
+            </div>
+            <div class="pt-3">
+                <div *ngIf="veiwSpecificWorkWeekPattern">
+                    <div class="row col-12 col-md-12 mt-4">
+                        <div class="col-6 col-md-3 ">Company Name</div>
+                        <div class="col-6 col-md-3"><b>{{veiwSpecificWorkWeekPattern.company_name}}</b></div>
+                        <div class="col-6 col-md-3">Pattern Name </div>
+                        <div class="col-6 col-md-3"><b>{{ veiwSpecificWorkWeekPattern.pattern_name}}</b></div>
+                    </div>
+                    <div class="row col-12 col-md-12 mt-4">
+                        <div class="col-6 col-md-3">Working Days</div>
+                        <div class="col-6 col-md-3"><b>{{ veiwSpecificWorkWeekPattern.working_days}}</b></div>
+                        <div class="col-6 col-md-3">Weekly Hours</div>
+                        <div class="col-6 col-md-3"><b>{{ veiwSpecificWorkWeekPattern.weekly_hours}}</b></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>

@@ -1,0 +1,73 @@
+<div class="container">
+    <div class="">
+        <div class="col-12 col-md-12 row d-flex justify-content-center mt-5">
+            <div class="col-12 col-md-6">
+                <div class="col-12 col-md-12 fw-bold px-5 py-2">{{isEdit?'Edit':'Add'}}<span class="ps-3">Work Week Pattern </span></div>
+                <div class="card p-3 ">
+                    <form [formGroup]="form">
+                        <div class="row">
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label for="">Company Name<span class="text-danger">*</span></label>
+                                    <select name="company" class="form-select" formControlName="company_id">
+                                        <option value="" disabled>Select Company</option>
+                                        <option *ngFor="let item of allActiveCompanyList" [value]="item.company_id">
+                                            {{ item.company_name }}
+                                        </option>
+                                    </select>
+                                    <div class="error-message text-danger">
+                                        <small *ngIf="controls['company_id'].invalid && controls['company_id'].touched">
+                                            Company name is required</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label for="">Pattern Name<span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" name="pattern_name" autocomplete="off"
+                                        placeholder="Pattern Name" formControlName="pattern_name" id="">
+                                    <div class="error-message text-danger">
+                                        <small
+                                            *ngIf="controls['pattern_name'].invalid && controls['pattern_name'].touched">
+                                            Pattern name is required</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label for="">Working Days<span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" name="working_days" autocomplete="off"
+                                        placeholder="Working Days" formControlName="working_days" id="">
+                                    <div class="error-message text-danger">
+                                        <small
+                                            *ngIf="controls['working_days'].invalid&&controls['working_days'].touched">Working
+                                            days
+                                            is required</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label for=""> Weekly Hours<span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" name="weekly_hours"
+                                        formControlName="weekly_hours" autocomplete="off" id="">
+                                    <div class="error-message text-danger">
+                                        <small
+                                            *ngIf="controls['weekly_hours'].invalid&&controls['weekly_hours'].touched">Weekly
+                                            hoursis required</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3 d-flex justify-content-end">
+                            <div class="col-auto ">
+                                <button class="btn btn-secondary mx-1" routerLink="/work-week-pattern">Cancel</button>
+                                <button class="btn btn-primary mx-1" (click)="onSubmit()">Submit</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

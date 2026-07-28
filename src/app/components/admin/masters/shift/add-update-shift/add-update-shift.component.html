@@ -1,0 +1,84 @@
+<div class="container">
+    <div class="">
+        <div class="col-12 col-md-12 row d-flex justify-content-center mt-5">
+            <div class="col-12 col-md-6">
+                <div class="col-12 col-md-12 fw-bold px-5 py-2">{{isEdit?'Edit':'Add'}} Shift</div>
+                <div class="card p-3 ">
+                    <form [formGroup]="form">
+                        <div class="row">
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label for="">Company Name<span class="text-danger">*</span></label>
+                                    <select name="company" class="form-select" formControlName="company_id">
+                                        <option value="" disabled>Select Company</option>
+                                        <option *ngFor="let item of allActiveCompanyList" [value]="item.company_id">
+                                            {{ item.company_name }}
+                                        </option>
+                                    </select>
+                                    <div class="error-message text-danger">
+                                        <small *ngIf="controls['company_id'].invalid && controls['company_id'].touched">
+                                            Company name is required</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label for="">Shift Type Name<span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" name="shift_type_name" autocomplete="off" placeholder="Shift Type Name"
+                                        formControlName="shift_type_name" id="">
+                                    <div class="error-message text-danger">
+                                        <small
+                                            *ngIf="controls['shift_type_name'].invalid && controls['shift_type_name'].touched">
+                                            Shift type name is required</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label for="">Start Time<span class="text-danger">*</span></label>
+                                    <input type="time" class="form-control" name="start_time" autocomplete="off"
+                                        formControlName="start_time" id="">
+                                    <div class="error-message text-danger">
+                                        <small
+                                            *ngIf="controls['start_time'].invalid&&controls['start_time'].touched">Start
+                                            time
+                                            is required</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label for="">End Time<span class="text-danger">*</span></label>
+                                    <input type="time" class="form-control" name="end_time" formControlName="end_time"
+                                        autocomplete="off" id="">
+                                    <div class="error-message text-danger">
+                                        <small *ngIf="controls['end_time'].invalid&&controls['end_time'].touched">End
+                                            time is required</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12">
+                                <div class="form-group">
+                                    <label for="">Break Minutes<span class="text-danger">*</span></label>
+                                    <input type="time" class="form-control" name="break_minutes" autocomplete="off"
+                                        formControlName="break_minutes" id="">
+                                    <div class="error-message text-danger">
+                                        <small
+                                            *ngIf="controls['break_minutes'].invalid&&controls['break_minutes'].touched">Break
+                                            minutes is required</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3 d-flex justify-content-end">
+                            <div class="col-auto ">
+                                <button class="btn btn-secondary mx-1" routerLink="/shift">Cancel</button>
+                                <button class="btn btn-primary mx-1" (click)="onSubmit()">Submit</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
